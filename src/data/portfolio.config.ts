@@ -75,7 +75,7 @@ export const portfolioConfig = {
       "EDMO is the EU's hub for countering disinformation: a network of fact-checkers, academics, and researchers across every member state, with the Irish team based at DCU's FuJo Institute. I work with the Irish team as a researcher and software developer.",
     responsibilities: [
       "Delivered the data analysis for a foreign information manipulation and interference (FIMI) investigation: built the collection pipeline, normalised 25,300+ articles into structured datasets, and measured authorship and source attribution on a random sample with confidence intervals, alongside domain registration and hosting analysis across the network. Shipped as a ten-sheet workbook in which every published rate recomputes from the raw CSVs. EDMO passed the findings to academic and journalistic partners.",
-      "Built and shipped EDMO Ireland's weekly fact-check round-up: it pulls new fact-checks, formats them to house style, and posts a draft to edmohub.ie through the WordPress REST API for an editor to review and publish. Runs unattended on GitHub Actions behind 64 tests, with scheduled canary checks that open an issue the moment the source site's markup changes.",
+      "Built and shipped EDMO Ireland's weekly fact-check round-up: it pulls new fact-checks, formats them to house style, and posts a draft to edmohub.ie through the WordPress REST API for an editor to review and publish. Runs on GitHub Actions with scheduled canary checks. The offline unit suite passed 81 tests at commit 3066c97.",
       "Verified and rebuilt an Irish media opinion dataset for an EDMO research team: parsed 287 opinion pieces into clean author-by-outlet counts across seven national titles, enriched a 197-person contributor roster, and found and corrected 15 defective record matches out of 72 before the data reached analysis.",
       "Wrote a Python client and CLI against Meta's official Ad Library API to measure advertising spend and volume across a set of news outlets, handling authentication, pagination, rate limits and schema normalisation. Documented the two fields the API genuinely cannot return rather than approximating them, and grounded the tool in the GDPR Article 89 research exemption and CDSM Article 3 rather than scraping around Meta's controls.",
       "Conducted original counter-disinformation research: a controlled two-account social media experiment documenting algorithmic radicalisation, plus an interview with EDMO Ireland's lead researcher on radical recruitment tactics, Digital Services Act enforcement gaps, and Big Tech's Dublin-based accountability failures. Presented to ~60 students, and shared by EDMO Ireland with Dr Eileen Culloty and Professor Jane Suiter at DCU, who are considering adapting it into an MA journalism module in 2027.",
@@ -145,7 +145,7 @@ export const portfolioConfig = {
       tags: ["OSINT", "Python", "Network Analysis", "Counter-Disinformation"],
       description:
         "A research instrument for detecting, classifying, and mapping extremist content networks on short-form video platforms using only publicly accessible metadata. Flags coded language, numerical dog whistles, and hidden capitalisation sequences that evade automated moderation, then visualises the results as an interactive network graph. Grounded in DSA Article 40 researcher-access provisions and the GDPR Article 89 research exemption.",
-      impact: "Published on Zenodo with a DOI: 10.5281/zenodo.22083807",
+      impact: "Archived on Zenodo as v1.0.0 on 24 August 2026. The archive includes analysis code, a database layer, and the web interface.",
       status: "Active",
       githubUrl: "https://github.com/EuanSmith2/radicalmap",
       caseStudy: {
@@ -154,7 +154,7 @@ export const portfolioConfig = {
         approach:
           "Built a Python instrument that scrapes public TikTok metadata, classifies content across categories (antisemitic, white-nationalist, conspiracy, radicalisation pipeline), and renders the connections as an interactive network graph. Framed explicitly as academic research tooling under DSA Article 40, GDPR Article 89, and CDSM Directive Article 3 — not activism.",
         outcome:
-          "A working prototype (FastAPI + SQLite, dev dataset of one interconnected cluster). Shown to EDMO Ireland's lead researcher during a project kickoff — it was already a small-scale version of the network-mapping tool they were scoping. Archived as a citable software record on Zenodo (CERN / OpenAIRE): https://doi.org/10.5281/zenodo.22083807",
+          "A working prototype (FastAPI + SQLite, dev dataset of one interconnected cluster). Shown to EDMO Ireland's lead researcher during a project kickoff — it was already a small-scale version of the network-mapping tool they were scoping. The downloadable v1.0.0 source archive is available on Zenodo: https://zenodo.org/records/22083808",
       },
     },
     {

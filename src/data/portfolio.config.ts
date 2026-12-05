@@ -17,8 +17,8 @@ export const portfolioConfig = {
     },
     avatar: "/profile.jpg",
     linkedin: "https://www.linkedin.com/in/euansmith2/",
-    tryhackme: "https://tryhackme.com/p/EuanSmith",
-    credly: "https://www.credly.com/users/euan-smith.c95be961",
+    tryhackme: "https://tryhackme.com/p/EuanSmithTUD",
+    credly: "https://www.credly.com/users/euansmith",
     github: "https://github.com/EuanSmith2",
     orcid: "https://orcid.org/0009-0002-3699-9357",
     wikidata: "https://www.wikidata.org/wiki/Q141223826",
@@ -196,15 +196,8 @@ export const portfolioConfig = {
     },
   ],
 
-  certifications: [
-    { issuer: "SAP",       name: "Learning Journey: Security and Compliance",  status: "Earned",  issuerColor: "#0070f3", credlyUrl: "https://www.credly.com/users/euan-smith.c95be961" },
-    { issuer: "SAP",       name: "Business Integrity Screening Fundamentals",  status: "Earned",  issuerColor: "#0070f3", credlyUrl: "https://www.credly.com/users/euan-smith.c95be961" },
-    { issuer: "SAP",       name: "System Security Foundations",                status: "Earned",  issuerColor: "#0070f3", credlyUrl: "https://www.credly.com/users/euan-smith.c95be961" },
-    { issuer: "ISC2",      name: "Candidate Member",                           status: "Member",  issuerColor: "#009A44", credlyUrl: "https://www.credly.com/users/euan-smith.c95be961" },
-    { issuer: "Microsoft", name: "AI Skills Fest 2026",                        status: "Earned",  issuerColor: "#0078d4", credlyUrl: "https://www.credly.com/users/euan-smith.c95be961" },
-  ],
-
   learning: [
+    { tag: "Stanford",   platform: "Stanford Online", name: "Cryptography I", status: "Earned",   kind: "cert" as const, verifyUrl: "https://www.coursera.org/account/accomplishments/verify/U4EOABHVMMX7" },
     { tag: "CompTIA",    platform: "CompTIA",       name: "Security+ (SY0-701)",        status: "In progress", kind: "cert"     as const },
     { tag: "CompTIA",    platform: "CompTIA",       name: "A+ (Core 1 & 2)",            status: "Paused",      kind: "cert"     as const },
     { tag: "CompTIA",    platform: "CompTIA",       name: "Network+ (N10-009)",         status: "Paused",      kind: "cert"     as const },

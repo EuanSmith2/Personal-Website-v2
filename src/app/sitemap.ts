@@ -23,6 +23,7 @@ function lastMod(...files: string[]): Date {
 
 const CONFIG = "src/data/portfolio.config.ts"
 const MIRROR = "src/lib/markdown-mirror.ts"
+const CREDENTIALS = "src/data/verified-credentials.json"
 const CV = "src/app/cv/page.tsx"
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -46,6 +47,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL, lastModified: contentMod, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE_URL}/cv`, lastModified: lastMod(CV), changeFrequency: "yearly", priority: 0.8 },
     { url: `${SITE_URL}/faq`, lastModified: contentMod, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/credentials`, lastModified: lastMod(CREDENTIALS), changeFrequency: "monthly" },
+    { url: `${SITE_URL}/credentials.md`, lastModified: lastMod(CREDENTIALS), changeFrequency: "monthly" },
     { url: `${SITE_URL}/privacy`, lastModified: lastMod("src/app/privacy/page.tsx"), changeFrequency: "yearly", priority: 0.2 },
     { url: `${SITE_URL}/llms.txt`, lastModified: lastMod(MIRROR), changeFrequency: "monthly" },
     { url: `${SITE_URL}/llms-full.txt`, lastModified: lastMod(MIRROR), changeFrequency: "monthly" },

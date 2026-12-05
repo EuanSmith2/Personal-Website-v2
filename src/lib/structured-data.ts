@@ -1,3 +1,4 @@
+import verifiedCredentials from "@/data/verified-credentials.json"
 import { portfolioConfig } from "@/data/portfolio.config"
 import { SITE_URL } from "./site"
 
@@ -24,10 +25,6 @@ function personSchema() {
       addressLocality: "Dublin",
       addressCountry: "IE",
     },
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "Technological University Dublin",
-    },
     affiliation: {
       "@type": "ResearchOrganization",
       name: "EDMO Ireland (European Digital Media Observatory)",
@@ -44,9 +41,13 @@ function personSchema() {
     },
     award:
       "Selected participant, Council of Europe: Youth Facing Disinformation – Why Journalists Matter (Strasbourg, 2026)",
+    hasCredential: verifiedCredentials,
     knowsAbout: [
       "Cybersecurity",
       "Digital Forensics",
+      "Cryptography",
+      "Applied Cryptography",
+      "Public-Key Cryptography",
       "Ethical Hacking",
       "OSINT",
       "Counter-Disinformation Research",

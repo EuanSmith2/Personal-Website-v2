@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { portfolioConfig } from "@/data/portfolio.config"
-import { resolvedFaq } from "@/lib/markdown-mirror"
+import { evidence, resolvedFaq } from "@/lib/markdown-mirror"
 import { faqPageSchema } from "@/lib/structured-data"
 
 const { personal } = portfolioConfig
@@ -55,6 +55,19 @@ export default function FaqPage() {
             </section>
           ))}
         </div>
+
+        <section id="evidence" className="mt-14">
+          <h2 className="text-2xl font-semibold mb-6">Sources and verification</h2>
+          <ul className="space-y-6">
+            {evidence.map(({ title, detail, label, url }) => (
+              <li key={title}>
+                <h3 className="font-semibold">{title}</h3>
+                <p className="leading-relaxed" style={{ color: "var(--text-secondary)" }}>{detail}</p>
+                <a className="text-cyan-400 hover:underline" href={url}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <div
           className="mt-14 pt-8 text-sm font-mono"

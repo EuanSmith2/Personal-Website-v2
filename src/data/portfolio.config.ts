@@ -3,17 +3,18 @@ export const portfolioConfig = {
     name: "EUAN SMITH",
     displayName: "Euan Smith",
     title: "BSc Cybersecurity & Digital Forensics · Technological University Dublin",
-    tagline: "Researcher and software developer in Dublin. Right now that means counter-disinformation tooling for EDMO Ireland, a home lab, and more GitHub repos than free evenings.",
+    tagline: "I build counter-disinformation tools at EDMO Ireland and created RadicalMap, an open-source tool for mapping extremist-content networks.",
+    profileSummary: "Euan Smith is a Dublin-based researcher and software developer at EDMO Ireland, the Irish hub of the European Digital Media Observatory at Dublin City University. He built a dataset of 25,300+ articles for an investigation into foreign information manipulation and interference, and published RadicalMap, an open-source tool for mapping extremist-content networks. He was selected for the Council of Europe’s Youth Facing Disinformation programme and studies digital forensics and cybersecurity at TU Dublin.",
     // Single source of truth for the role strings used across <title>, the
     // hero, the meta description, and the Person structured data.
     roles: {
       jobTitle: "Researcher & Software Developer",
       h1Descriptor:
-        "Euan Smith — interdisciplinary polymath, researcher and software developer at EDMO Ireland, and cybersecurity and digital forensics student at TU Dublin, based in Dublin, Ireland",
+        "Euan Smith — counter-disinformation researcher and software developer at EDMO Ireland, creator of RadicalMap",
       metaDescription:
-        "Euan Smith is an interdisciplinary polymath, researcher and software developer at EDMO Ireland, working where cybersecurity meets European politics.",
+        "Euan Smith is a researcher and software developer at EDMO Ireland, creator of RadicalMap, and a cybersecurity and digital forensics student at TU Dublin.",
       ogDescription:
-        "Researcher and software developer at EDMO Ireland: counter-disinformation tooling, FIMI analysis, RadicalMap, the Council of Europe and the ChangingTIDE Changemakers programme.",
+        "Euan Smith builds counter-disinformation tools at EDMO Ireland. He published RadicalMap and was selected for the Council of Europe’s Youth Facing Disinformation programme.",
     },
     avatar: "/profile.jpg",
     linkedin: "https://www.linkedin.com/in/euansmith2/",

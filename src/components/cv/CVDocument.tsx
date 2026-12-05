@@ -292,15 +292,15 @@ export function CVDocument() {
           <Text style={s.sectionTitle}>Certifications</Text>
           <View style={s.certsGrid}>
             <View style={s.certItem}>
-              <Text>SAP: Security and Compliance Learning Journey</Text>
+              <Text>Stanford Online · Cryptography I</Text>
               <Text style={s.certStatus}>Earned</Text>
             </View>
             <View style={s.certItem}>
-              <Text>SAP: Business Integrity Screening Fundamentals</Text>
+              <Text>IBM · IBM Z Xplore - Concepts</Text>
               <Text style={s.certStatus}>Earned</Text>
             </View>
             <View style={s.certItem}>
-              <Text>SAP: System Security Foundations</Text>
+              <Text>Cisco · Introduction to Cybersecurity</Text>
               <Text style={s.certStatus}>Earned</Text>
             </View>
             <View style={s.certItem}>

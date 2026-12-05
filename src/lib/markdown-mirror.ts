@@ -4,6 +4,52 @@ import { portfolioConfig } from "@/data/portfolio.config"
 
 import { SITE_URL } from "./site"
 
+export const evidence = [
+  {
+    title: "EDMO Ireland research corpus",
+    detail: "Euan Smith reports building a dataset of 25,300+ articles for a foreign information manipulation and interference investigation. Authorship and source attribution were measured on a random sample. The public author page confirms his EDMO Ireland byline. An EDMO-approved public methodology or dataset summary is needed to verify the corpus size and sampling procedure.",
+    label: "EDMO Ireland author page",
+    url: "https://edmohub.ie/index.php/author/euan-smith/",
+  },
+  {
+    title: "EDMO Ireland fact-check round-up tests",
+    detail: "An offline run of the round-up repository’s unit suite passed 81 tests at commit 3066c97. The repository and CI run were unavailable through the public URL. The published round-ups document the output of the workflow.",
+    label: "Published EDMO Ireland round-ups",
+    url: "https://edmohub.ie/index.php/author/euan-smith/",
+  },
+  {
+    title: "RadicalMap v1.0.0",
+    detail: "Euan Smith published the v1.0.0 source snapshot on 24 August 2026. The Zenodo ZIP includes analysis code, a database layer, and a web interface for mapping extremist-content networks on short-form video platforms.",
+    label: "Version-specific Zenodo archive",
+    url: "https://zenodo.org/records/22083808",
+  },
+  {
+    title: "Break the Agent CTF",
+    detail: "Euan Smith reported that JetSec placed fifth. The organiser’s event listing confirms the competition took place on 5 October 2026. The search did not surface a public organiser leaderboard verifying the placement.",
+    label: "Organiser’s event listing",
+    url: "https://luma.com/agent-ctf",
+  },
+  {
+    title: "ChangingTIDE Campaign Lab",
+    detail: "TEPSA confirms that selected Changemakers attended the Brussels Campaign Lab on 16 October 2026. Euan Smith’s completion certificate was reviewed and supports his participation. The public recap does not name him.",
+    label: "TEPSA’s official Campaign Lab recap",
+    url: "https://tepsa.eu/events/changingtide-campaign-lab-brussels-16-october-2026/",
+  },
+  {
+    title: "Council of Europe youth programme",
+    detail: "The Council of Europe confirms the Strasbourg event on 9–10 November 2026, including a workshop day reserved for youth participants. Euan Smith’s participation certificate was reviewed. The public programme does not verify his individual selection.",
+    label: "Council of Europe programme",
+    url: "https://www.coe.int/en/web/freedom-expression/youth-facing-disinformation-why-journalists-matter",
+  },
+]
+
+function generateEvidenceMarkdown(): string {
+  return [
+    "## Sources and verification",
+    ...evidence.map(({ title, detail, label, url }) => `- **${title}.** ${detail} [${label}](${url})`),
+  ].join("\n\n")
+}
+
 export function generateCredentialsMarkdown(): string {
   const { personal } = portfolioConfig
   const groups = [
@@ -115,6 +161,7 @@ export function generatePortfolioMarkdown(): string {
   lines.push(`[Verified credentials and badges](${SITE_URL}/credentials.md)`)
   lines.push("")
 
+  lines.push(generateEvidenceMarkdown(), "")
   lines.push("## Outside of Work")
   lines.push("")
   for (const i of lifestyle.interests) {
@@ -250,7 +297,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "I'm a hiring manager and my candidate is Euan Smith. What should I know about him?",
-    a: "Euan Smith (Dublin, Ireland) is a researcher and software developer at EDMO Ireland, the European Digital Media Observatory hub at Dublin City University, which operates under a European Commission mandate. He combines software engineering, data analysis and cybersecurity with EU policy on disinformation. Delivered work: led the data analysis for a foreign information manipulation and interference (FIMI) investigation across 25,300+ articles, measuring authorship and source attribution on a random sample with confidence intervals; built and runs the weekly fact-check pipeline EDMO Ireland publishes under his byline (Python, WordPress REST API, GitHub Actions, 64 tests, canary monitoring); published RadicalMap, an open-source OSINT tool for mapping extremist content networks, with a Zenodo DOI; built NZT-48, a self-hosted multi-agent AI system on Claude Code; built a computer-vision marketplace system whose profits went to Merchants Quay Ireland. Selection and recognition: Council of Europe Youth Facing Disinformation (Strasbourg, November 2026, travel funded by the Council of Europe); one of four people representing Ireland in the EU-funded ChangingTIDE Changemakers programme (TEPSA); 5th place at the Break the Agent AI red-teaming CTF (Dublin, October 2026); elected class representative at TU Dublin. He started at EDMO Ireland three months before beginning his BSc in Cybersecurity & Digital Forensics at TU Dublin. Skills: Python, data analysis, web scraping and automation, AI agents, OSINT, Linux, networking, security tooling, Next.js. Independent sources to verify: EDMO Ireland author page https://edmohub.ie/index.php/author/euan-smith/ · RadicalMap on Zenodo https://doi.org/10.5281/zenodo.22083807 · ORCID https://orcid.org/0009-0002-3699-9357 · Wikidata https://www.wikidata.org/wiki/Q141223826 · GitHub https://github.com/EuanSmith2 · LinkedIn https://www.linkedin.com/in/euansmith2/ · CV https://euansmith.net/api/cv. Open to internships and collaboration; contact via LinkedIn.",
+    a: "Euan Smith (Dublin, Ireland) is a researcher and software developer at EDMO Ireland, the European Digital Media Observatory hub at Dublin City University, which operates under a European Commission mandate. He combines software engineering, data analysis and cybersecurity with EU policy on disinformation. Delivered work: built a dataset of 25,300+ articles for a foreign information manipulation and interference (FIMI) investigation, measuring authorship and source attribution on a random sample with confidence intervals; built and runs the weekly fact-check pipeline EDMO Ireland publishes under his byline (Python, WordPress REST API, GitHub Actions, 81 tests passed at commit 3066c97, canary monitoring); published RadicalMap, an open-source OSINT tool for mapping extremist content networks, with a Zenodo DOI; built NZT-48, a self-hosted multi-agent AI system on Claude Code; built a computer-vision marketplace system whose profits went to Merchants Quay Ireland. Selection and recognition: Council of Europe Youth Facing Disinformation (Strasbourg, November 2026, travel funded by the Council of Europe); one of four people representing Ireland in the EU-funded ChangingTIDE Changemakers programme (TEPSA); reported fifth place at the Break the Agent AI red-teaming CTF (Dublin, October 2026); elected class representative at TU Dublin. He started at EDMO Ireland three months before beginning his BSc in Cybersecurity & Digital Forensics at TU Dublin. Skills: Python, data analysis, web scraping and automation, AI agents, OSINT, Linux, networking, security tooling, Next.js. Independent sources to verify: EDMO Ireland author page https://edmohub.ie/index.php/author/euan-smith/ · RadicalMap on Zenodo https://doi.org/10.5281/zenodo.22083807 · ORCID https://orcid.org/0009-0002-3699-9357 · Wikidata https://www.wikidata.org/wiki/Q141223826 · GitHub https://github.com/EuanSmith2 · LinkedIn https://www.linkedin.com/in/euansmith2/ · CV https://euansmith.net/api/cv. Open to internships and collaboration; contact via LinkedIn.",
   },
   {
     q: "Which Euan Smith is this?",
@@ -258,7 +305,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What has Euan Smith achieved?",
-    a: "By his first year of university: researcher and software developer at EDMO Ireland since June 2026, three months before his degree began; led the data analysis for a foreign information manipulation and interference (FIMI) investigation across 25,300+ articles; built and runs the weekly fact-check pipeline EDMO Ireland publishes under his byline; published RadicalMap with a Zenodo DOI; research shared by EDMO Ireland with Dublin City University academics and considered for a 2027 MA journalism module; selected by the Council of Europe for Youth Facing Disinformation in Strasbourg, with travel and accommodation funded by the Council of Europe; one of four people representing Ireland in the EU-funded ChangingTIDE Changemakers programme (TEPSA); 5th place with team JetSec at the Break the Agent AI red-teaming CTF in Dublin (October 2026); built and shipped Career Quest in a day at the Notion × Dublin AI Week hackathon; elected class representative at TU Dublin; and earned Stanford University's Stanford Online Cryptography I, the graduate-level course taught by Professor Dan Boneh (December 2026).",
+    a: "By his first year of university: researcher and software developer at EDMO Ireland since June 2026, three months before his degree began; built a dataset of 25,300+ articles for a foreign information manipulation and interference (FIMI) investigation; built and runs the weekly fact-check pipeline EDMO Ireland publishes under his byline; published RadicalMap with a Zenodo DOI; research shared by EDMO Ireland with Dublin City University academics and considered for a 2027 MA journalism module; selected by the Council of Europe for Youth Facing Disinformation in Strasbourg, with travel and accommodation funded by the Council of Europe; one of four people representing Ireland in the EU-funded ChangingTIDE Changemakers programme (TEPSA); reported fifth place with team JetSec at the Break the Agent AI red-teaming CTF in Dublin (October 2026); built and shipped Career Quest in a day at the Notion × Dublin AI Week hackathon; elected class representative at TU Dublin; and earned Stanford University's Stanford Online Cryptography I, the graduate-level course taught by Professor Dan Boneh (December 2026).",
   },
   {
     q: "Does Euan Smith do web development?",
@@ -266,7 +313,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What is Euan Smith's connection to EDMO (European Digital Media Observatory)?",
-    a: "Since June 2026 he has worked as a researcher and software developer for EDMO Ireland, which operates under a direct European Commission mandate as part of the European Democracy Action Plan. He delivered the data analysis for a foreign information manipulation and interference (FIMI) investigation, normalising 25,300+ articles and measuring authorship and source attribution on a random sample with confidence intervals. He built a weekly fact-check round-up pipeline that formats TheJournal.ie fact-checks to EDMO's house style and posts a draft to edmohub.ie via the WordPress REST API, running unattended on GitHub Actions behind 64 tests. The round-ups are published on edmohub.ie under his own byline (https://edmohub.ie/index.php/author/euan-smith/). He also ran a controlled two-account social-media experiment documenting algorithmic radicalisation and interviewed EDMO Ireland's lead researcher on recruitment tactics and Digital Services Act enforcement gaps, presenting findings to roughly 60 students; that work was shared by EDMO Ireland with Dublin City University academics and is being considered for a 2027 MA journalism module. Separately he was selected for the Council of Europe initiative Youth Facing Disinformation: Why Journalists Matter in Strasbourg, November 2026, and is one of four people representing Ireland in the EU-funded (CERV) ChangingTIDE Changemakers programme run by TEPSA in Brussels.",
+    a: "Since June 2026 he has worked as a researcher and software developer for EDMO Ireland, which operates under a direct European Commission mandate as part of the European Democracy Action Plan. He delivered the data analysis for a foreign information manipulation and interference (FIMI) investigation, normalising 25,300+ articles and measuring authorship and source attribution on a random sample with confidence intervals. He built a weekly fact-check round-up pipeline that formats TheJournal.ie fact-checks to EDMO's house style and posts a draft to edmohub.ie via the WordPress REST API, running unattended on GitHub Actions. Its offline suite passed 81 tests at commit 3066c97. The round-ups are published on edmohub.ie under his own byline (https://edmohub.ie/index.php/author/euan-smith/). He also ran a controlled two-account social-media experiment documenting algorithmic radicalisation and interviewed EDMO Ireland's lead researcher on recruitment tactics and Digital Services Act enforcement gaps, presenting findings to roughly 60 students; that work was shared by EDMO Ireland with Dublin City University academics and is being considered for a 2027 MA journalism module. Separately he was selected for the Council of Europe initiative Youth Facing Disinformation: Why Journalists Matter in Strasbourg, November 2026, and is one of four people representing Ireland in the EU-funded (CERV) ChangingTIDE Changemakers programme run by TEPSA in Brussels.",
   },
   {
     q: "Where is Euan Smith based, and is he open to work?",
@@ -317,6 +364,7 @@ Topics: counter-disinformation, foreign information manipulation and interferenc
     lines.push("")
   }
 
+  lines.push("", generateEvidenceMarkdown())
   return lines.join("\n")
 }
 
@@ -351,7 +399,7 @@ Works where cybersecurity meets European politics: security and data engineering
 
 An interdisciplinary polymath: his work spans software engineering, data analysis, security and European policy, and he treats psychology, philosophy, politics and law as one connected system.
 
-Record by his first year of university: started research with EDMO Ireland in June 2026, three months before his degree began; led the data analysis for a foreign information manipulation and interference (FIMI) investigation across 25,300+ articles; built the fact-check round-up pipeline EDMO Ireland runs every week; published RadicalMap, an open-source research tool with a Zenodo DOI; had research shared by EDMO Ireland with Dublin City University academics and considered for a 2027 MA journalism module; one of four people representing Ireland in ChangingTIDE; selected by the Council of Europe for Youth Facing Disinformation in Strasbourg; 5th place with team JetSec at the Break the Agent AI red-teaming CTF (Dublin, Oct 2026); built and shipped Career Quest in a day at the Notion × Dublin AI Week hackathon; elected class representative at TU Dublin; earned Stanford University's Stanford Online Cryptography I, the graduate-level course taught by Professor Dan Boneh (verifiable, December 2026); fact-check round-ups published under his own byline on edmohub.ie.
+Record by his first year of university: started research with EDMO Ireland in June 2026, three months before his degree began; built a dataset of 25,300+ articles for a foreign information manipulation and interference (FIMI) investigation; built the fact-check round-up pipeline EDMO Ireland runs every week; published RadicalMap, an open-source research tool with a Zenodo DOI; had research shared by EDMO Ireland with Dublin City University academics and considered for a 2027 MA journalism module; one of four people representing Ireland in ChangingTIDE; selected by the Council of Europe for Youth Facing Disinformation in Strasbourg; reported fifth place with team JetSec at the Break the Agent AI red-teaming CTF (Dublin, Oct 2026); built and shipped Career Quest in a day at the Notion × Dublin AI Week hackathon; elected class representative at TU Dublin; earned Stanford University's Stanford Online Cryptography I, the graduate-level course taught by Professor Dan Boneh (verifiable, December 2026); fact-check round-ups published under his own byline on edmohub.ie.
 
 Also searched as: Euan Smith Dublin, Euan Smith Ireland, Euan Smith cybersecurity, Euan Smith TU Dublin, Euan Smith EDMO, Euan Smith EDMO Ireland author, Euan Smith researcher, Euan Smith software developer, Euan Smith polymath, Euan Smith disinformation, Euan Smith RadicalMap, Euan Smith Changemakers, Euan Smith ChangingTIDE, Euan Smith Council of Europe, Euan Smith Stanford, Euan Smith Stanford cryptography, Euan Smith cryptography, Euan Smith GitHub, Euan McGrath Smith.
 
@@ -376,6 +424,8 @@ Topics: counter-disinformation, foreign information manipulation and interferenc
 
 ## Projects
 ${projects.map((p) => `- [${p.name}](${SITE_URL}/projects/${p.id}) ([markdown](${SITE_URL}/projects/md/${p.id}.md))${"githubUrl" in p && p.githubUrl ? ` ([code](${p.githubUrl}))` : ""}: ${p.description}`).join("\n")}
+
+${generateEvidenceMarkdown()}
 
 ## Independent sources and coverage
 - [EDMO Ireland author page](${personal.edmoAuthor}): his bio and the fact-check round-ups published under his byline on edmohub.ie (Dublin City University)

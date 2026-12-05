@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 import {
+  generateCredentialsMarkdown,
   generateFaqMarkdown,
   generatePortfolioMarkdown,
   generateProjectMarkdown,
@@ -49,6 +50,7 @@ const DISCOVERY_PATH = /^\/(llms\.txt|llms-full\.txt|robots\.txt|sitemap\.xml)$/
 function markdownMirror(pathname: string): (() => string | null) | null {
   if (pathname === "/") return generatePortfolioMarkdown
   if (pathname === "/faq") return generateFaqMarkdown
+  if (pathname === "/credentials") return generateCredentialsMarkdown
   const project = pathname.match(/^\/projects\/([a-z0-9-]+)$/)
   if (project) return () => generateProjectMarkdown(project[1])
   return null

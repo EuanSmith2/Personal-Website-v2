@@ -297,9 +297,9 @@ export default function CVPage() {
         <div className="cv-section">
           <h2 className="cv-section-title">Certifications</h2>
           <div className="cv-certs-grid">
-            <div className="cv-cert-item">SAP: Security and Compliance Learning Journey <span className="cert-status">Earned</span></div>
-            <div className="cv-cert-item">SAP: Business Integrity Screening Fundamentals <span className="cert-status">Earned</span></div>
-            <div className="cv-cert-item">SAP: System Security Foundations <span className="cert-status">Earned</span></div>
+            <div className="cv-cert-item">Stanford Online · Cryptography I <span className="cert-status">Earned</span></div>
+            <div className="cv-cert-item">IBM · IBM Z Xplore - Concepts <span className="cert-status">Earned</span></div>
+            <div className="cv-cert-item">Cisco · Introduction to Cybersecurity <span className="cert-status">Earned</span></div>
           </div>
         </div>
 

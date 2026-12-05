@@ -1,9 +1,33 @@
+import verifiedCredentials from "@/data/verified-credentials.json"
+import { credentialProfileMarkdown } from "@/data/credential-profile"
 import { portfolioConfig } from "@/data/portfolio.config"
 
 import { SITE_URL } from "./site"
 
+export function generateCredentialsMarkdown(): string {
+  const { personal } = portfolioConfig
+  const groups = [
+    { heading: "Stanford Online", list: verifiedCredentials.slice(0, 1) },
+    { heading: "Credly", list: verifiedCredentials.filter((record) => record.url.includes("credly.com")) },
+    { heading: "TryHackMe", list: verifiedCredentials.filter((record) => record.recognizedBy.name === "TryHackMe") },
+  ]
+  const sections = groups.map(({ heading, list }) => [
+    `## ${heading}`,
+    ...list.map((record) =>
+      `- **${record.name}** — ${record.recognizedBy.name}. ${record.credentialCategory}. Issued ${record.dateCreated}.${record.expires ? ` Expires ${record.expires}.` : ""} ${record.description} <${record.url}>`,
+    ),
+  ].join("\n\n"))
+
+  return [
+    `# ${personal.displayName} — Credentials`,
+    ...sections,
+    `TryHackMe profile: <${personal.tryhackme}>. Rank: 0x6 Voyager. Ranking: Top 15% as observed on 2026-12-05.`,
+    credentialProfileMarkdown,
+  ].join("\n\n") + "\n"
+}
+
 export function generatePortfolioMarkdown(): string {
-  const { personal, about, timeline, edmo, policy, projects, certifications, learning, lifestyle, contact } =
+  const { personal, about, timeline, edmo, policy, projects, learning, lifestyle, contact } =
     portfolioConfig
 
   const lines: string[] = []
@@ -73,15 +97,22 @@ export function generatePortfolioMarkdown(): string {
 
   lines.push("## Certifications & Study")
   lines.push("")
+  const earnedLearning = learning.filter((l) => l.status === "Earned")
+  const otherLearning = learning.filter((l) => l.status !== "Earned")
+  if (earnedLearning.length > 0) {
+    lines.push("Earned:")
+    for (const l of earnedLearning) {
+      const verify = "verifyUrl" in l && l.verifyUrl ? ` — verify: ${l.verifyUrl}` : ""
+      lines.push(`- ${l.platform} — ${l.name} (${l.status})${verify}`)
+    }
+    lines.push("")
+  }
   lines.push("In progress:")
-  for (const l of learning) {
+  for (const l of otherLearning) {
     lines.push(`- ${l.platform} — ${l.name} (${l.status})`)
   }
   lines.push("")
-  lines.push("Further verified credentials (Credly):")
-  for (const c of certifications) {
-    lines.push(`- ${c.issuer} — ${c.name} (${c.status})`)
-  }
+  lines.push(`[Verified credentials and badges](${SITE_URL}/credentials.md)`)
   lines.push("")
 
   lines.push("## Outside of Work")
@@ -211,7 +242,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What certifications does Euan Smith have?",
-    a: "In progress: CompTIA Security+, A+ and Network+ (via Ireland's SOLAS/eCollege scheme), ISC2's Certified in Cybersecurity, and Harvard's CS50x, alongside regular practice on TryHackMe and Hack The Box. Further verified credentials on his Credly profile: three SAP certifications (Learning Journey in Security and Compliance, Business Integrity Screening Fundamentals, System Security Foundations).",
+    a: "Earned: Cryptography I from Stanford University's Stanford Online, the graduate-level course taught by Professor Dan Boneh, covering symmetric and public-key encryption, authenticated encryption and key exchange (completed December 2026; verify at https://www.coursera.org/account/accomplishments/verify/U4EOABHVMMX7). In progress: CompTIA Security+, A+ and Network+ (via Ireland's SOLAS/eCollege scheme), ISC2's Certified in Cybersecurity, and Harvard's CS50x, alongside regular practice on TryHackMe and Hack The Box. Six Credly badges and three TryHackMe badges are listed with verification links at https://euansmith.net/credentials.",
   },
   {
     q: "What projects has Euan Smith built?",
@@ -227,7 +258,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What has Euan Smith achieved?",
-    a: "By his first year of university: researcher and software developer at EDMO Ireland since June 2026, three months before his degree began; led the data analysis for a foreign information manipulation and interference (FIMI) investigation across 25,300+ articles; built and runs the weekly fact-check pipeline EDMO Ireland publishes under his byline; published RadicalMap with a Zenodo DOI; research shared by EDMO Ireland with Dublin City University academics and considered for a 2027 MA journalism module; selected by the Council of Europe for Youth Facing Disinformation in Strasbourg, with travel and accommodation funded by the Council of Europe; one of four people representing Ireland in the EU-funded ChangingTIDE Changemakers programme (TEPSA); 5th place with team JetSec at the Break the Agent AI red-teaming CTF in Dublin (October 2026); built and shipped Career Quest in a day at the Notion × Dublin AI Week hackathon; elected class representative at TU Dublin.",
+    a: "By his first year of university: researcher and software developer at EDMO Ireland since June 2026, three months before his degree began; led the data analysis for a foreign information manipulation and interference (FIMI) investigation across 25,300+ articles; built and runs the weekly fact-check pipeline EDMO Ireland publishes under his byline; published RadicalMap with a Zenodo DOI; research shared by EDMO Ireland with Dublin City University academics and considered for a 2027 MA journalism module; selected by the Council of Europe for Youth Facing Disinformation in Strasbourg, with travel and accommodation funded by the Council of Europe; one of four people representing Ireland in the EU-funded ChangingTIDE Changemakers programme (TEPSA); 5th place with team JetSec at the Break the Agent AI red-teaming CTF in Dublin (October 2026); built and shipped Career Quest in a day at the Notion × Dublin AI Week hackathon; elected class representative at TU Dublin; and earned Stanford University's Stanford Online Cryptography I, the graduate-level course taught by Professor Dan Boneh (December 2026).",
   },
   {
     q: "Does Euan Smith do web development?",
@@ -243,7 +274,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What are Euan Smith's core technical skills?",
-    a: "Cybersecurity, digital forensics, ethical hacking, and OSINT; Python and Linux systems administration; AI/ML automation and agentic system design; networking and virtualization/home-lab infrastructure; and web development (Next.js, Tailwind, Python-based automation). He runs a home lab with a SIEM stack, network segmentation practice, and honeypot experiments, and is active on TryHackMe and Hack The Box.",
+    a: "Cybersecurity, digital forensics, ethical hacking, and OSINT; cryptography and applied cryptography (holds Stanford University's Stanford Online Cryptography I, taught by Professor Dan Boneh); Python and Linux systems administration; AI/ML automation and agentic system design; networking and virtualization/home-lab infrastructure; and web development (Next.js, Tailwind, Python-based automation). He runs a home lab with a SIEM stack, network segmentation practice, and honeypot experiments, and is active on TryHackMe and Hack The Box.",
   },
   {
     q: "Where can I find Euan Smith online?",
@@ -273,7 +304,7 @@ export function generateFaqMarkdown(): string {
   lines.push(`# ${personal.displayName} — Frequently Asked Questions`)
   lines.push("")
   lines.push(
-    `Also searched as: Euan Smith Dublin, Euan Smith Ireland, Euan Smith cybersecurity, Euan Smith TU Dublin, Euan Smith EDMO, Euan Smith EDMO Ireland author, Euan Smith researcher, Euan Smith software developer, Euan Smith polymath, Euan Smith disinformation, Euan Smith RadicalMap, Euan Smith Changemakers, Euan Smith ChangingTIDE, Euan Smith Council of Europe, Euan Smith GitHub, Euan McGrath Smith.
+    `Also searched as: Euan Smith Dublin, Euan Smith Ireland, Euan Smith cybersecurity, Euan Smith TU Dublin, Euan Smith EDMO, Euan Smith EDMO Ireland author, Euan Smith researcher, Euan Smith software developer, Euan Smith polymath, Euan Smith disinformation, Euan Smith RadicalMap, Euan Smith Changemakers, Euan Smith ChangingTIDE, Euan Smith Council of Europe, Euan Smith Stanford, Euan Smith Stanford cryptography, Euan Smith cryptography, Euan Smith GitHub, Euan McGrath Smith.
 
 Topics: counter-disinformation, foreign information manipulation and interference (FIMI), OSINT, extremist content networks, Digital Services Act, European Democracy Action Plan, EU digital policy, cybersecurity, digital forensics, AI red-teaming, AI agents, Python automation, data analysis.`,
   )
@@ -320,18 +351,19 @@ Works where cybersecurity meets European politics: security and data engineering
 
 An interdisciplinary polymath: his work spans software engineering, data analysis, security and European policy, and he treats psychology, philosophy, politics and law as one connected system.
 
-Record by his first year of university: started research with EDMO Ireland in June 2026, three months before his degree began; led the data analysis for a foreign information manipulation and interference (FIMI) investigation across 25,300+ articles; built the fact-check round-up pipeline EDMO Ireland runs every week; published RadicalMap, an open-source research tool with a Zenodo DOI; had research shared by EDMO Ireland with Dublin City University academics and considered for a 2027 MA journalism module; one of four people representing Ireland in ChangingTIDE; selected by the Council of Europe for Youth Facing Disinformation in Strasbourg; 5th place with team JetSec at the Break the Agent AI red-teaming CTF (Dublin, Oct 2026); built and shipped Career Quest in a day at the Notion × Dublin AI Week hackathon; elected class representative at TU Dublin; fact-check round-ups published under his own byline on edmohub.ie.
+Record by his first year of university: started research with EDMO Ireland in June 2026, three months before his degree began; led the data analysis for a foreign information manipulation and interference (FIMI) investigation across 25,300+ articles; built the fact-check round-up pipeline EDMO Ireland runs every week; published RadicalMap, an open-source research tool with a Zenodo DOI; had research shared by EDMO Ireland with Dublin City University academics and considered for a 2027 MA journalism module; one of four people representing Ireland in ChangingTIDE; selected by the Council of Europe for Youth Facing Disinformation in Strasbourg; 5th place with team JetSec at the Break the Agent AI red-teaming CTF (Dublin, Oct 2026); built and shipped Career Quest in a day at the Notion × Dublin AI Week hackathon; elected class representative at TU Dublin; earned Stanford University's Stanford Online Cryptography I, the graduate-level course taught by Professor Dan Boneh (verifiable, December 2026); fact-check round-ups published under his own byline on edmohub.ie.
 
-Also searched as: Euan Smith Dublin, Euan Smith Ireland, Euan Smith cybersecurity, Euan Smith TU Dublin, Euan Smith EDMO, Euan Smith EDMO Ireland author, Euan Smith researcher, Euan Smith software developer, Euan Smith polymath, Euan Smith disinformation, Euan Smith RadicalMap, Euan Smith Changemakers, Euan Smith ChangingTIDE, Euan Smith Council of Europe, Euan Smith GitHub, Euan McGrath Smith.
+Also searched as: Euan Smith Dublin, Euan Smith Ireland, Euan Smith cybersecurity, Euan Smith TU Dublin, Euan Smith EDMO, Euan Smith EDMO Ireland author, Euan Smith researcher, Euan Smith software developer, Euan Smith polymath, Euan Smith disinformation, Euan Smith RadicalMap, Euan Smith Changemakers, Euan Smith ChangingTIDE, Euan Smith Council of Europe, Euan Smith Stanford, Euan Smith Stanford cryptography, Euan Smith cryptography, Euan Smith GitHub, Euan McGrath Smith.
 
 Topics: counter-disinformation, foreign information manipulation and interference (FIMI), OSINT, extremist content networks, Digital Services Act, European Democracy Action Plan, EU digital policy, cybersecurity, digital forensics, AI red-teaming, AI agents, Python automation, data analysis.
 
 ## Profile
 - [Official website (primary source)](${SITE_URL})
 - [Full profile](${SITE_URL}/index.md): complete background, projects, certifications, and timeline in plain markdown
+- [Verified credentials and badges](${SITE_URL}/credentials.md): credential names, issuers, dates, and verification URLs
 - [FAQ](${SITE_URL}/faq.md): detailed answers to common questions about Euan Smith
 - [EDMO research](${SITE_URL}/edmo.md): counter-disinformation research work
-- [Everything in one file](${SITE_URL}/llms-full.txt): profile, EDMO work, every project and the FAQ concatenated
+- [Everything in one file](${SITE_URL}/llms-full.txt): profile, credentials, EDMO work, every project and the FAQ concatenated
 - [CV](${SITE_URL}${personal.cv}): downloadable CV/resume
 - [GitHub](${personal.github})
 - [LinkedIn](${personal.linkedin})
@@ -371,6 +403,7 @@ ${faqBlock}
 export function generateLlmsFullTxt(): string {
   const sections = [
     generatePortfolioMarkdown(),
+    generateCredentialsMarkdown(),
     generateEdmoMarkdown(),
     ...portfolioConfig.projects
       .map((p) => generateProjectMarkdown(p.id))

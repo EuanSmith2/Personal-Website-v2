@@ -190,38 +190,15 @@ export default function CVPage() {
           </div>
         </div>
 
-        {/* Profile */}
+        {/* Summary */}
         <div className="cv-section">
-          <h2 className="cv-section-title">Profile</h2>
+          <h2 className="cv-section-title">Summary</h2>
           <p className="cv-para">
-            Cybersecurity and Digital Forensics student at Technological University Dublin. I work as a researcher and
-            software developer for the European Digital Media Observatory on counter-disinformation, and build
-            practical tools alongside it — a computer vision system that identifies marketplace resale opportunities and
-            has generated real financial returns, and a home lab running SIEM stacks and honeypot setups. I&rsquo;m interested
-            in how systems fail, how attackers think, and how to design things that stay secure. Background spans Python
-            automation, OSINT, web development, and hardware.
+            First-year Digital Forensics and Cyber Security student at TU Dublin and researcher and software developer at
+            the European Digital Media Observatory (EDMO) Ireland. I build Python data pipelines and machine learning
+            tools from scratch, including the pipeline behind a 25,000+ article research dataset and a NumPy classifier
+            for heavily imbalanced data.
           </p>
-        </div>
-
-        {/* Education */}
-        <div className="cv-section">
-          <h2 className="cv-section-title">Education</h2>
-
-          <div className="cv-entry">
-            <h3 className="cv-entry-title">BSc Cybersecurity &amp; Digital Forensics</h3>
-            <div className="cv-entry-sub">Technological University Dublin · Starting September 2026</div>
-            <div className="cv-entry-note">Modules: network security, digital forensics, ethical hacking, cryptography, security operations</div>
-          </div>
-
-          <div className="cv-entry">
-            <h3 className="cv-entry-title">Harold&rsquo;s Cross Educate Together Secondary School</h3>
-            <ul className="cv-list">
-              <li>Student Council Representative</li>
-              <li>Spirit of the Class Award</li>
-              <li>Stealth Award</li>
-              <li>Attendance Award</li>
-            </ul>
-          </div>
         </div>
 
         {/* Experience */}
@@ -230,28 +207,45 @@ export default function CVPage() {
 
           <div className="cv-entry">
             <div className="cv-entry-header">
-              <h3 className="cv-entry-title">Researcher &amp; Software Developer — European Digital Media Observatory</h3>
-              <div className="cv-entry-sub">Dublin City University · 2025&ndash;2026</div>
+              <h3 className="cv-entry-title">Researcher and Software Developer</h3>
+              <div className="cv-entry-sub">Jun 2026 &ndash; Present</div>
             </div>
-            <div className="cv-entry-note">EDMO operates under European Commission mandate as part of the European Democracy Action Plan, coordinating anti-disinformation research across all EU member states.</div>
+            <div className="cv-entry-note">European Digital Media Observatory (EDMO) Ireland, the EU&rsquo;s Irish disinformation research hub, at Dublin City University</div>
             <ul className="cv-list">
-              <li>Built a weekly fact-check round-up pipeline in Python: scrapes TheJournal.ie fact-checks, formats them to EDMO&rsquo;s house style, and posts drafts to edmohub.ie via the WordPress REST API</li>
-              <li>Ran a controlled two-account social media experiment documenting algorithmic radicalisation; presented findings to ~60 students</li>
-              <li>Research shared by EDMO Ireland with DCU academics, under consideration for an MA journalism module</li>
-              <li>Selected as one of four representing Ireland in the EU-funded ChangingTIDE Changemakers counter-disinformation programme (TEPSA, Brussels)</li>
+              <li>Automated the hub&rsquo;s weekly fact-check round-up, which staff had written by hand: a Python pipeline parses new TheJournal.ie fact-checks, formats them to house style and posts a draft through the WordPress REST API. It runs unattended on GitHub Actions, backed by a 59-test suite and failure alerts.</li>
+              <li>Scraped 25,000+ news articles and built the data parsing and cleaning that turned them into a 12-table dataset for a study of foreign information manipulation (FIMI), and wrote the documentation that shipped with it. EDMO passed the data to the ADAPT Centre at Trinity College Dublin, where I now work with researchers on the follow-on analysis.</li>
+              <li>Supporting the research and writing of an upcoming EDMO report on a coordinated network of inauthentic, automated news sites, including how fast stories spread from site to site.</li>
+              <li>Built a 240-item fact-check archive for edmohub.ie covering May 2025 to Oct 2026.</li>
             </ul>
           </div>
+        </div>
 
+        {/* Education */}
+        <div className="cv-section">
+          <h2 className="cv-section-title">Education</h2>
           <div className="cv-entry">
             <div className="cv-entry-header">
-              <h3 className="cv-entry-title">Freelance Web Developer</h3>
-              <div className="cv-entry-sub">Independent</div>
+              <h3 className="cv-entry-title">BSc (Hons) Digital Forensics and Cyber Security, Technological University Dublin</h3>
+              <div className="cv-entry-sub">Sep 2026 &ndash; Present</div>
             </div>
-            <ul className="cv-list">
-              <li>Designed and hand-coded custom websites for paying clients using Next.js and Tailwind CSS</li>
-              <li>Handled project scoping, design, development, and delivery end-to-end</li>
-            </ul>
+            <div className="cv-entry-note">
+              Year 1 of 4, expected 2030. Modules: Fundamentals of Programming, Networking Basics, Computer Organisation
+              and Architecture, Cybersecurity Fundamentals. Cisco Networking Academy: CCNA Introduction to Networks, IT
+              Essentials, Introduction to Cybersecurity, Getting Started with Cisco Packet Tracer. Elected class
+              representative, Oct 2026.
+            </div>
           </div>
+        </div>
+
+        {/* Skills */}
+        <div className="cv-section">
+          <h2 className="cv-section-title">Skills</h2>
+          <p className="cv-inline-list">
+            <strong>Languages:</strong> Python, TypeScript, JavaScript, Bash, HTML/CSS<br />
+            <strong>AI and data:</strong> machine learning (logistic regression, active learning), LLM agents, agentic workflows, NumPy, pandas, data parsing, web scraping, computer vision, Ollama<br />
+            <strong>Engineering:</strong> API design, FastAPI, Docker, Git, GitHub Actions, automated testing, Linux, SQLite, Next.js, React<br />
+            <strong>Security and networking:</strong> Kali Linux, Wireshark, Cisco Packet Tracer, OSINT, web application security
+          </p>
         </div>
 
         {/* Projects */}
@@ -259,74 +253,50 @@ export default function CVPage() {
           <h2 className="cv-section-title">Projects</h2>
 
           <div className="cv-entry">
-            <h3 className="cv-entry-title">Marketplace Intelligence System</h3>
+            <h3 className="cv-entry-title">RadicalMap <span className="cv-entry-sub">&middot; NumPy, FastAPI, SQLite &middot; github.com/EuanSmith2/radicalmap</span></h3>
             <ul className="cv-list">
-              <li>Computer vision tool that scans online marketplaces for profitable resale opportunities</li>
-              <li>Automated ROI calculation, risk scoring, and human-in-the-loop decision gates</li>
-              <li>Has generated measurable real financial returns — ~&euro;500 donated to Merchants Quay Ireland</li>
-              <li>Stack: Python, computer vision libraries, custom pricing models</li>
+              <li>Research tool that maps extremist content networks on short-form video platforms from public metadata. v1.0 published on Zenodo (DOI 10.5281/zenodo.22083807).</li>
+              <li>Implemented a machine learning classifier from scratch in NumPy: three logistic regression heads with class weighting for heavily imbalanced labels, plus an active-learning loop that chooses which items a person should label next.</li>
             </ul>
           </div>
 
           <div className="cv-entry">
-            <h3 className="cv-entry-title">NZT-48</h3>
+            <h3 className="cv-entry-title">NZT-48 <span className="cv-entry-sub">&middot; Ollama, Claude, Telegram &middot; github.com/EuanSmith2/NZT-48</span></h3>
             <ul className="cv-list">
-              <li>Self-hosted personal AI system built on Claude Code — Telegram interface, Obsidian-backed memory, background agents and monitors</li>
-              <li>Runs at zero marginal cost with no cloud dependency; most-starred of my repositories</li>
+              <li>Self-hosted LLM agent system: seven agents run as agentic workflows with Obsidian-based memory and a Telegram interface. Routing simple messages to a local Qwen2.5 3B model answers them in under a second and saves the larger model for reasoning.</li>
             </ul>
           </div>
 
           <div className="cv-entry">
-            <h3 className="cv-entry-title">RadicalMap</h3>
+            <h3 className="cv-entry-title">Career Quest <span className="cv-entry-sub">&middot; TypeScript, React, Notion API &middot; github.com/EuanSmith2/career-quest</span></h3>
             <ul className="cv-list">
-              <li>Python OSINT instrument that detects and maps extremist content networks on short-form video platforms from public metadata</li>
-              <li>Flags coded language and numerical dog whistles that evade automated moderation; grounded in DSA Article 40 and GDPR Article 89 research provisions</li>
+              <li>Built in one day with two teammates at the Notion &times; Dublin AI Week Student Hackathon: a Duolingo-style app teaching 12 cyber security careers through 480 sourced questions, with Notion as the backend and 17 passing tests.</li>
             </ul>
           </div>
 
           <div className="cv-entry">
-            <h3 className="cv-entry-title">Home Lab Infrastructure</h3>
+            <h3 className="cv-entry-title">Online influence networks and recommendation algorithms <span className="cv-entry-sub">&middot; research</span></h3>
             <ul className="cv-list">
-              <li>Linux servers, VMs, and network simulation — mirrors production security environments</li>
-              <li>Running SIEM stack, honeypot infrastructure, and network segmentation experiments</li>
+              <li>Researched how networks of automated accounts and sites push content, and how recommendation algorithms steer users toward extreme material, using a controlled two-account experiment. Presented the findings to about 60 students.</li>
             </ul>
           </div>
+        </div>
+
+        {/* Selections and awards */}
+        <div className="cv-section">
+          <h2 className="cv-section-title">Selections and Awards</h2>
+          <ul className="cv-list">
+            <li><strong>Break the Agent</strong>, AI agent security CTF at Dublin AI Week: 5th place with team JetSec, Oct 2026.</li>
+            <li><strong>Council of Europe</strong>: selected by the 46-member-state intergovernmental organisation for Youth Facing Disinformation: Why Journalists Matter at its Strasbourg headquarters, Nov 2026, with travel funded by the Council.</li>
+            <li><strong>ChangingTIDE</strong>: selected for the four-person Ireland national team of a European Commission-funded (CERV) programme countering disinformation and foreign information manipulation, coordinated by TEPSA in Brussels with DCU as Irish partner. Completed the Brussels Campaign Lab, Oct 2026.</li>
+          </ul>
         </div>
 
         {/* Certifications */}
         <div className="cv-section">
           <h2 className="cv-section-title">Certifications</h2>
-          <div className="cv-certs-grid">
-            <div className="cv-cert-item">Stanford Online · Cryptography I <span className="cert-status">Earned</span></div>
-            <div className="cv-cert-item">IBM · IBM Z Xplore - Concepts <span className="cert-status">Earned</span></div>
-            <div className="cv-cert-item">Cisco · Introduction to Cybersecurity <span className="cert-status">Earned</span></div>
-          </div>
-        </div>
-
-        {/* In Progress */}
-        <div className="cv-section">
-          <h2 className="cv-section-title">In Progress</h2>
           <p className="cv-inline-list">
-            Google Cybersecurity Certificate &nbsp;·&nbsp; CompTIA Security+ &nbsp;·&nbsp; GRC Mastery Programme &nbsp;·&nbsp; Hack The Box (Active player)
-          </p>
-        </div>
-
-        {/* Skills */}
-        <div className="cv-section">
-          <h2 className="cv-section-title">Technical Skills</h2>
-          <p className="cv-inline-list">
-            <strong>Languages:</strong> Python, JavaScript/TypeScript, HTML/CSS<br />
-            <strong>Security:</strong> OSINT, network security, digital forensics, SIEM, honeypots, home lab ops<br />
-            <strong>Tools:</strong> Linux, Git, virtualization, browser automation, computer vision<br />
-            <strong>Web:</strong> Next.js, React, Tailwind CSS, REST APIs
-          </p>
-        </div>
-
-        {/* Interests */}
-        <div className="cv-section">
-          <h2 className="cv-section-title">Interests</h2>
-          <p className="cv-inline-list">
-            Chess &nbsp;·&nbsp; Dungeons &amp; Dragons &nbsp;·&nbsp; Bouldering &nbsp;·&nbsp; Reading (security, systems thinking, economics)
+            Stanford Online: Cryptography I &nbsp;&middot;&nbsp; IBM Z Xplore: Concepts &nbsp;&middot;&nbsp; Cisco: Introduction to Cybersecurity
           </p>
         </div>
       </main>

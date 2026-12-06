@@ -26,7 +26,7 @@ export const portfolioConfig = {
     edmoAuthor: "https://edmohub.ie/index.php/author/euan-smith/",
     gravatar: "https://gravatar.com/euansmith2",
     emailEncoded: "YnVzaW5lc3MuZXVhbkBob3RtYWlsLmNvbQ==", // btoa("business.euan@hotmail.com")
-    cv: "/api/cv",
+    cv: "/cv",
   },
 
   rotatingTitles: [

@@ -1,18 +1,6 @@
-import { renderToBuffer } from "@react-pdf/renderer"
-import { createElement } from "react"
-import { CVDocument } from "@/components/cv/CVDocument"
+import { NextResponse } from "next/server"
 
-export const dynamic = "force-dynamic"
-export const runtime = "nodejs"
-
-export async function GET() {
-  const buffer = await renderToBuffer(createElement(CVDocument))
-
-  return new Response(new Uint8Array(buffer), {
-    headers: {
-      "Content-Type": "application/pdf",
-      "Content-Disposition": 'attachment; filename="euan-smith-cv.pdf"',
-      "Cache-Control": "public, max-age=86400",
-    },
-  })
+// Old CV URL, kept so existing links and indexed copies still resolve.
+export function GET(request: Request) {
+  return NextResponse.redirect(new URL("/euan-smith-cv.pdf", request.url), 308)
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { PrintButton } from "./PrintButton"
+import { DownloadButton } from "./DownloadButton"
 
 export const metadata: Metadata = {
   title: "Euan Smith — CV",
@@ -141,21 +141,6 @@ export default function CVPage() {
           text-align: right;
         }
 
-        .print-btn {
-          display: inline-block;
-          padding: 8px 20px;
-          background: #111;
-          color: white;
-          font-family: sans-serif;
-          font-size: 13px;
-          border: none;
-          cursor: pointer;
-          text-decoration: none;
-        }
-
-        .print-btn:hover {
-          background: #333;
-        }
 
         @media print {
           .print-only-hidden { display: none !important; }
@@ -174,9 +159,9 @@ export default function CVPage() {
       `}</style>
 
       <main className="cv-root">
-        {/* Download / Print button */}
+        {/* Download button */}
         <div className="print-only-hidden">
-          <PrintButton />
+          <DownloadButton />
         </div>
 
         {/* Header */}

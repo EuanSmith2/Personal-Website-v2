@@ -38,7 +38,6 @@ export default function CVPage() {
         .cv-name {
           font-size: 22pt;
           font-weight: bold;
-          letter-spacing: 0.02em;
           margin-bottom: 4px;
         }
 
@@ -51,8 +50,8 @@ export default function CVPage() {
         }
 
         .cv-contact a {
-          color: #333;
-          text-decoration: none;
+          color: #1a4fd6;
+          text-decoration: underline;
         }
 
         .cv-section {
@@ -63,7 +62,6 @@ export default function CVPage() {
           font-size: 10pt;
           font-weight: bold;
           text-transform: uppercase;
-          letter-spacing: 0.1em;
           border-bottom: 1px solid #aaa;
           padding-bottom: 2px;
           margin-bottom: 8px;
@@ -100,6 +98,7 @@ export default function CVPage() {
         }
 
         .cv-list {
+          list-style: disc outside;
           padding-left: 18px;
           margin-top: 3px;
         }
@@ -144,9 +143,22 @@ export default function CVPage() {
 
         @media print {
           .print-only-hidden { display: none !important; }
-          .cv-root { padding: 0; max-width: 100%; }
-          body { margin: 0; }
-          @page { margin: 15mm 18mm; }
+          .cv-root { padding: 11mm 14mm 0; max-width: 100%; line-height: 1.3; font-size: 9.5pt; background: white; min-height: 296mm; }
+          html, body { margin: 0; background: white !important; width: auto !important; }
+          body > *:not(main) { display: none !important; }
+          html, body { background-color: white !important; }
+          .cv-root { width: 100%; }
+          .cv-list { list-style: disc outside; }
+          @page { size: A4; margin: 0; }
+          .cv-name { font-size: 18pt; margin-bottom: 2px; }
+          .cv-header { padding-bottom: 6px; margin-bottom: 9px; }
+          .cv-section { margin-bottom: 8px; }
+          .cv-section-title { font-size: 9.5pt; margin-bottom: 4px; }
+          .cv-entry { margin-bottom: 5px; }
+          .cv-entry-title { font-size: 9.5pt; }
+          .cv-entry-sub, .cv-entry-note, .cv-contact { font-size: 8.75pt; }
+          .cv-list { margin-top: 1px; padding-left: 14px; }
+          .cv-list li, .cv-para, .cv-inline-list { font-size: 9.25pt; margin-bottom: 1px; }
         }
 
         @media (max-width: 600px) {
@@ -168,7 +180,7 @@ export default function CVPage() {
         <div className="cv-header">
           <h1 className="cv-name">Euan Smith</h1>
           <div className="cv-contact">
-            <span>Dublin, Ireland</span>
+            <a href="https://maps.google.com/?q=Dublin,+Ireland" target="_blank" rel="noopener noreferrer">Dublin, Ireland</a>
             <a href="mailto:business.euan@hotmail.com">business.euan@hotmail.com</a>
             <a href="https://github.com/EuanSmith2" target="_blank" rel="noopener noreferrer">github.com/EuanSmith2</a>
             <a href="https://www.linkedin.com/in/euansmith2/" target="_blank" rel="noopener noreferrer">linkedin.com/in/euansmith2</a>

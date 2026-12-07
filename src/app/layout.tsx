@@ -77,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "console.log('%cYou opened the console. Good instinct.','color:#22d3ee;font-family:monospace');console.log('CV is at /cv. Or email smith.euan66 [at] icloud.com — I read it.');",
+              "console.log('%cYou opened the console. Good instinct.','color:#22d3ee;font-family:monospace');console.log('CV is at /cv. Or email '+atob('c2VjdXJpdHlAa2Fsb3MubHRk')+'.');",
           }}
         />
       </head>

@@ -1,8 +1,9 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Script from "next/script"
 import { GoogleAnalytics } from "@next/third-parties/google"
-import { GA_ID } from "@/lib/analytics"
+import { CLARITY_ID, GA_ID } from "@/lib/analytics"
 
 const KEY = "analytics-consent"
 
@@ -42,11 +43,73 @@ function useConsent(): ConsentValue {
   return consent
 }
 
-/** Loads Google Analytics only after the visitor has opted in. Renders nothing otherwise. */
+type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] }
+
+function clarity(...args: unknown[]) {
+  const w = window as unknown as { clarity?: ClarityFn }
+  if (!w.clarity) {
+    const fn: ClarityFn = (...a: unknown[]) => {
+      ;(fn.q = fn.q || []).push(a)
+    }
+    w.clarity = fn
+  }
+  w.clarity(...args)
+}
+
+// Clarity snippet. Consent starts as denied (cookieless) and is queued before the tag loads.
+const CLARITY_SNIPPET = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`
+
+/**
+ * Microsoft Clarity on every page. Without consent it runs cookieless (each page view is
+ * its own session). With consent it sets its cookies, so visits link up across pages.
+ * Ad storage stays denied either way: no Microsoft Ads cookies.
+ */
+function ClarityTracking({ consent }: { consent: ConsentValue }) {
+  useEffect(() => {
+    if (!CLARITY_ID) return
+    clarity("consentv2", {
+      ad_Storage: "denied",
+      analytics_Storage: consent === "granted" ? "granted" : "denied",
+    })
+    clarity("set", "consent", consent ?? "not set")
+  }, [consent])
+
+  useEffect(() => {
+    if (!CLARITY_ID) return
+    // Tag sessions with where they came from, so recordings can be filtered by campaign.
+    const params = new URLSearchParams(window.location.search)
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "ref"]) {
+      const v = params.get(key)
+      if (v) clarity("set", key, v.slice(0, 100))
+    }
+    if (document.referrer) {
+      try {
+        clarity("set", "referrer_host", new URL(document.referrer).hostname)
+      } catch {
+        /* malformed referrer */
+      }
+    }
+    const coarse = window.matchMedia("(pointer: coarse)").matches
+    clarity("set", "pointer", coarse ? "touch" : "mouse")
+  }, [])
+
+  if (!CLARITY_ID) return null
+  return (
+    <Script id="ms-clarity" strategy="afterInteractive">
+      {CLARITY_SNIPPET}
+    </Script>
+  )
+}
+
+/** Clarity always (cookieless until opt-in); Google Analytics only after the visitor opts in. */
 export function AnalyticsConsent() {
   const consent = useConsent()
-  if (!GA_ID || consent !== "granted") return null
-  return <GoogleAnalytics gaId={GA_ID} />
+  return (
+    <>
+      <ClarityTracking consent={consent} />
+      {GA_ID && consent === "granted" ? <GoogleAnalytics gaId={GA_ID} /> : null}
+    </>
+  )
 }
 
 /** A small control for the privacy page so a visitor can change their mind. */

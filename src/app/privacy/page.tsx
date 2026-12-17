@@ -46,16 +46,23 @@ export default function PrivacyPage() {
               information about the request (approximate country, device type, referrer). It does not set cookies, does
               not track you across other websites, and cannot identify you as an individual.
             </p>
+            <p className="mt-3">
+              The site also uses Microsoft Clarity, which records how pages are used: clicks, scrolling, mouse movement
+              and which page you came from, shown to me as heatmaps and session replays. Form fields and other sensitive
+              text are masked. Until you opt in, Clarity runs without cookies, so each page view is treated as a separate
+              visit and nothing is kept on your device.
+            </p>
           </section>
 
           <section>
             <h2 className="text-lg font-semibold mb-2" style={{ color: "var(--text-primary)" }}>
-              Google Analytics (only if you opt in)
+              Google Analytics and Clarity cookies (only if you opt in)
             </h2>
             <p>
-              When the intro screen loads, it asks whether you want to allow Google Analytics. Nothing from Google loads
-              unless you press &ldquo;y&rdquo;. If you opt in, GA4 sets cookies and reports standard usage data (pages
-              visited, time on page, broad location and device) so I can see which pages people actually read. Your
+              When the intro screen loads, it asks whether you want to allow analytics. Nothing from Google loads
+              unless you choose &ldquo;allow&rdquo;. If you opt in, GA4 sets cookies and reports standard usage data
+              (pages visited, time on page, broad location and device), and Clarity sets its own cookies so a visit
+              across several pages shows up as one session. Microsoft advertising cookies stay off either way. Your
               choice is stored locally in your browser. You can change it here at any time:
             </p>
             <div className="mt-4">

@@ -52,6 +52,8 @@ export function ProjectCard({ project }: { project: Project }) {
             <div className="bg-white rounded px-2 py-1 flex-shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                loading="lazy"
+                decoding="async"
                 src={project.charityLogo}
                 alt="Merchants Quay Ireland"
                 width={36}

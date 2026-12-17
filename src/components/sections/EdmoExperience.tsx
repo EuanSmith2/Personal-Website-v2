@@ -23,6 +23,8 @@ export function EdmoExperience() {
             <div className="flex items-center gap-5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                loading="lazy"
+                decoding="async"
                 src="/logos/eu-flag.webp"
                 alt="European Union flag"
                 width={80}
@@ -36,6 +38,8 @@ export function EdmoExperience() {
                 </p>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src="/logos/edmo-logo.png"
                   alt="European Digital Media Observatory"
                   width={107}
@@ -51,6 +55,8 @@ export function EdmoExperience() {
                 style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.5)" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src="/logos/dcu-logo.png"
                   alt="Dublin City University"
                   width={140}

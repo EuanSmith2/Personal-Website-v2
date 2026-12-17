@@ -25,7 +25,6 @@ export function ObfuscatedEmail({ encoded, className, iconSize = 16 }: Obfuscate
     <a
       href={href}
       className={cn("inline-flex items-center gap-2", className)}
-      aria-label="Send an email"
       onTouchStart={() => { touchedRef.current = true }}
       onClick={(e) => {
         if (!touchedRef.current) return
@@ -34,7 +33,7 @@ export function ObfuscatedEmail({ encoded, className, iconSize = 16 }: Obfuscate
         setTimeout(() => { window.location.href = href }, 360)
       }}
     >
-      <Image src="/logos/outlook-logo.png" width={iconSize} height={iconSize} alt="Microsoft Outlook" className="object-contain" style={{ filter: "grayscale(1) brightness(2.2)" }} />
+      <Image src="/logos/outlook-logo.png" width={iconSize} height={iconSize} alt="" aria-hidden="true" className="object-contain" style={{ filter: "grayscale(1) brightness(2.2)" }} />
       {email}
     </a>
   )

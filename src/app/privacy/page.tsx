@@ -44,7 +44,8 @@ export default function PrivacyPage() {
             <p>
               The site uses Vercel Analytics, which is cookieless. It records page views and rough, aggregated
               information about the request (approximate country, device type, referrer). It does not set cookies, does
-              not track you across other websites, and cannot identify you as an individual.
+              not track you across other websites, and cannot identify you as an individual. Vercel Speed Insights, also
+              cookieless, measures how fast pages load (Core Web Vitals) so I can fix slow ones.
             </p>
             <p className="mt-3">
               The site also uses Microsoft Clarity, which records how pages are used: clicks, scrolling, mouse movement

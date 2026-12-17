@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import "./globals.css"
 import { portfolioConfig } from "@/data/portfolio.config"
 import { SITE_ORIGIN } from "@/lib/site"
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <div className="grain-overlay" aria-hidden="true" />
         <Analytics />
+        <SpeedInsights />
         <AnalyticsConsent />
       </body>
     </html>

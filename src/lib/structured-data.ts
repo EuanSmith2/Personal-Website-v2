@@ -7,6 +7,8 @@ const { personal } = portfolioConfig
 const PERSON_ID = `${SITE_URL}/#person`
 const WEBSITE_ID = `${SITE_URL}/#website`
 const PROFILE_PAGE_ID = `${SITE_URL}/#profilepage`
+// Same @id kalos.ltd uses for its Organization node, so search engines join the two sites.
+const KALOS_ID = "https://kalos.ltd/#org"
 
 function personSchema() {
   return {
@@ -17,7 +19,8 @@ function personSchema() {
     url: SITE_URL,
     mainEntityOfPage: { "@id": PROFILE_PAGE_ID },
     image: `${SITE_URL}/opengraph-image`,
-    jobTitle: [personal.roles.jobTitle, "Counter-Disinformation Researcher"],
+    jobTitle: [personal.roles.jobTitle, "Counter-Disinformation Researcher", "Offensive Security Lead"],
+    worksFor: { "@id": KALOS_ID },
     description: personal.profileSummary,
     address: {
       "@type": "PostalAddress",
@@ -48,6 +51,9 @@ function personSchema() {
       "Applied Cryptography",
       "Public-Key Cryptography",
       "Ethical Hacking",
+      "Penetration Testing",
+      "Web Application Penetration Testing",
+      "Social Engineering Testing",
       "OSINT",
       "Counter-Disinformation Research",
       "Foreign Information Manipulation and Interference (FIMI)",
@@ -68,6 +74,22 @@ function personSchema() {
       personal.edmoAuthor,
       personal.gravatar,
     ],
+  }
+}
+
+function kalosSchema() {
+  return {
+    "@type": "Organization",
+    "@id": KALOS_ID,
+    name: "Kalos",
+    legalName: "Kalos Security Limited",
+    alternateName: "Kalos Security",
+    url: "https://kalos.ltd/",
+    foundingDate: "2026-12-02",
+    description: "Dublin penetration testing company testing websites and web applications, buildings, and staff awareness of phishing and scams for businesses in Ireland.",
+    identifier: { "@type": "PropertyValue", propertyID: "CRO", value: "831883" },
+    founder: [{ "@id": PERSON_ID }, { "@type": "Person", name: "Tomas Whooley" }, { "@type": "Person", name: "Rhys Garbutt" }],
+    sameAs: ["https://www.linkedin.com/company/145584082/"],
   }
 }
 
@@ -96,7 +118,7 @@ function profilePageSchema() {
 export function structuredDataGraph() {
   return {
     "@context": "https://schema.org",
-    "@graph": [personSchema(), websiteSchema(), profilePageSchema()],
+    "@graph": [personSchema(), kalosSchema(), websiteSchema(), profilePageSchema()],
   }
 }
 

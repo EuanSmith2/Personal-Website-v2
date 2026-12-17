@@ -29,32 +29,22 @@ const CV = "src/app/cv/page.tsx"
 export default function sitemap(): MetadataRoute.Sitemap {
   const contentMod = lastMod(CONFIG, MIRROR)
 
-  const projectUrls: MetadataRoute.Sitemap = portfolioConfig.projects.flatMap((p) => [
-    {
-      url: `${SITE_URL}/projects/${p.id}`,
-      lastModified: contentMod,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/projects/md/${p.id}.md`,
-      lastModified: contentMod,
-      changeFrequency: "monthly" as const,
-    },
-  ])
+  // HTML pages only. The Markdown mirrors and llms files are for AI agents: they are
+  // linked from llms.txt, robots.txt and <link rel="alternate">, and listing them here
+  // only filled Search Console with "crawled/discovered, not indexed" duplicates.
+  const projectUrls: MetadataRoute.Sitemap = portfolioConfig.projects.map((p) => ({
+    url: `${SITE_URL}/projects/${p.id}`,
+    lastModified: contentMod,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }))
 
   return [
-    { url: SITE_URL, lastModified: contentMod, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE_URL}/`, lastModified: contentMod, changeFrequency: "monthly", priority: 1, images: [`${SITE_URL}/opengraph-image`] },
     { url: `${SITE_URL}/cv`, lastModified: lastMod(CV), changeFrequency: "yearly", priority: 0.8 },
     { url: `${SITE_URL}/faq`, lastModified: contentMod, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/credentials`, lastModified: lastMod(CREDENTIALS), changeFrequency: "monthly" },
-    { url: `${SITE_URL}/credentials.md`, lastModified: lastMod(CREDENTIALS), changeFrequency: "monthly" },
     { url: `${SITE_URL}/privacy`, lastModified: lastMod("src/app/privacy/page.tsx"), changeFrequency: "yearly", priority: 0.2 },
-    { url: `${SITE_URL}/llms.txt`, lastModified: lastMod(MIRROR), changeFrequency: "monthly" },
-    { url: `${SITE_URL}/llms-full.txt`, lastModified: lastMod(MIRROR), changeFrequency: "monthly" },
-    { url: `${SITE_URL}/index.md`, lastModified: contentMod, changeFrequency: "monthly" },
-    { url: `${SITE_URL}/faq.md`, lastModified: contentMod, changeFrequency: "monthly" },
-    { url: `${SITE_URL}/edmo.md`, lastModified: contentMod, changeFrequency: "monthly" },
     ...projectUrls,
   ]
 }

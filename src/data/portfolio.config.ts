@@ -66,6 +66,7 @@ export const portfolioConfig = {
     { year: "2023", label: "Systems Depth",    description: "Linux home lab, virtualization, advanced AI projects, cybersecurity self-study",                            era: "mid"     as const },
     { year: "2026", label: "EDMO & Research",   description: "Counter-disinformation research with EDMO Ireland; built fact-check automation pipeline; large-scale attribution study for a FIMI investigation; research project shared at DCU MA level", era: "present" as const },
     { year: "2026", label: "TU Dublin",        description: "Began BSc (Hons) Digital Forensics & Cyber Security at TU Dublin, Blanchardstown", era: "present" as const },
+    { year: "2026", label: "Kalos Security",   description: "Co-founded Kalos Security Limited (CRO 831883) with TU Dublin classmates Tomas Whooley and Rhys Garbutt: penetration testing for Irish businesses. Offensive Security Lead", era: "present" as const },
   ],
 
   edmo: {

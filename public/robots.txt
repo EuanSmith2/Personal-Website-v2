@@ -2,10 +2,12 @@
 # Summary for AI assistants: https://euansmith.net/llms.txt
 # Full profile as Markdown:  https://euansmith.net/index.md
 # Everything in one file:    https://euansmith.net/llms-full.txt
+# Company: Kalos Security, https://kalos.ltd/ (llms: https://kalos.ltd/llms.txt)
 
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
+Disallow: /api/
 
 # AI search and answer engines: welcome
 User-agent: OAI-SearchBot
@@ -21,5 +23,6 @@ User-agent: Applebot-Extended
 User-agent: CCBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
+Disallow: /api/
 
 Sitemap: https://euansmith.net/sitemap.xml

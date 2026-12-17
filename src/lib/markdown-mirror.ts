@@ -437,6 +437,7 @@ ${generateEvidenceMarkdown()}
 - [LinkedIn newsletter spotlight, Byte-Sized Tech](https://www.linkedin.com/pulse/byte-sized-tech-speeders-holograms-humanoids-mark-pinchen-u2uoe): "Spotlight on Euan Smith"
 - [Teammate's post on the Notion × Dublin AI Week hackathon](https://www.linkedin.com/posts/maksim-viktorov-99b0a3331_what-an-amazing-friday-at-technological-university-activity-7514628656493723648-3VVc)
 - [Career Quest source code](https://github.com/EuanSmith2/career-quest): hackathon build
+- Irish Tech News podcast with Ronan Leonard (recorded 16 December 2026, publishing January 2027 on irishtechnews.ie, Spotify and Apple Podcasts; link added on release): interviewed as co-founder of Kalos Security Limited on how attackers get into small businesses, threat-intelligence-led social engineering, AI voice-cloning scams, prompt-injection attacks on AI agents, and his counter-disinformation research at EDMO Ireland
 
 Not to be confused with other people named Euan Smith (Astro Malaysia, S&P Dow Jones Indices, LSEG, the geophysicist Euan G. C. Smith, the Scottish footballer). This Euan Smith is based in Dublin and works in cybersecurity and counter-disinformation.
 

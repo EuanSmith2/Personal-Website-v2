@@ -14,6 +14,16 @@ interface TerminalIntroProps {
 // changed at any time on /privacy.
 const CONSENT_TIMEOUT_MS = 8_000
 
+// Boot sequence pacing. The whole sequence runs in about 1.3s so the hero
+// (the page's main content) is not held back. Typed lines reveal
+// TYPE_CHARS_PER_TICK characters each animation frame.
+const TYPE_TICK_MS = 16
+const TYPE_CHARS_PER_TICK = 4
+const FAST_LINE_MS = 25
+const BLANK_LINE_MS = 15
+const AFTER_TYPED_LINE_MS = 40
+const END_HOLD_MS = 250
+
 type BootLine = {
   text: string
   delay: number
@@ -58,7 +68,7 @@ function estimateMemory(cores: number, os: string): string {
   return `${cores * 2}GB (est.)`
 }
 
-async function getSysInfo(): Promise<SysInfo> {
+function getSysInfo(): SysInfo {
   const ua  = navigator.userAgent
   const nav = navigator as ExtNavigator
 
@@ -94,23 +104,15 @@ async function getSysInfo(): Promise<SysInfo> {
   } else if (!navigator.onLine) {
     net = "offline"
   } else {
-    try {
-      const controller = new AbortController()
-      const tid = setTimeout(() => controller.abort(), 2500)
-      const t0  = performance.now()
-      await fetch(`/favicon.ico?_=${Date.now()}`, {
-        cache: "no-store",
-        signal: controller.signal,
-      })
-      clearTimeout(tid)
-      const ms = Math.round(performance.now() - t0)
-      if (ms < 60)       net = `fibre / LAN  (${ms}ms)`
-      else if (ms < 200) net = `broadband  (${ms}ms)`
-      else if (ms < 500) net = `4G / cable  (${ms}ms)`
-      else               net = `slow connection  (${ms}ms)`
-    } catch {
-      net = "online"
-    }
+    // Read the page's own request timing instead of firing an extra fetch,
+    // so the intro never waits on the network.
+    const navEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined
+    const ms = navEntry ? Math.round(navEntry.responseStart - navEntry.requestStart) : NaN
+    if (!Number.isFinite(ms) || ms <= 0) net = "online"
+    else if (ms < 60)  net = `fibre / LAN  (${ms}ms)`
+    else if (ms < 200) net = `broadband  (${ms}ms)`
+    else if (ms < 500) net = `4G / cable  (${ms}ms)`
+    else               net = `slow connection  (${ms}ms)`
   }
 
   return { os, cores, mem, res, tz, net }
@@ -172,8 +174,8 @@ export function TerminalIntro({ onComplete }: TerminalIntroProps) {
 
     const needsConsent = !!GA_ID && readConsent() === null
 
-    const run = async () => {
-      const osInfo = await getSysInfo()
+    const run = () => {
+      const osInfo = getSysInfo()
       if (cancelled) return
 
       const lines = generateBootLines(osInfo)
@@ -247,7 +249,7 @@ export function TerminalIntro({ onComplete }: TerminalIntroProps) {
           timeouts.push(setTimeout(() => {
             if (!cancelled) setRenderedLines(prev => [...prev, ""])
           }, cursor))
-          cursor += 50
+          cursor += BLANK_LINE_MS
           return
         }
 
@@ -255,27 +257,27 @@ export function TerminalIntro({ onComplete }: TerminalIntroProps) {
           timeouts.push(setTimeout(() => {
             if (!cancelled) setRenderedLines(prev => [...prev, line.text])
           }, cursor))
-          cursor += 100
+          cursor += FAST_LINE_MS
           return
         }
 
-        const chars = line.text.split("")
-        chars.forEach((_, charIdx) => {
+        const ticks = Math.ceil(line.text.length / TYPE_CHARS_PER_TICK)
+        for (let tick = 1; tick <= ticks; tick++) {
+          const partial = line.text.slice(0, tick * TYPE_CHARS_PER_TICK)
           timeouts.push(setTimeout(() => {
             if (!cancelled) {
-              const partial = line.text.slice(0, charIdx + 1)
               setRenderedLines(prev => {
                 const next = [...prev]
                 next[lineIdx] = partial
                 return next
               })
             }
-          }, cursor + charIdx * line.delay))
-        })
-        cursor += chars.length * line.delay + 120
+          }, cursor + (tick - 1) * TYPE_TICK_MS))
+        }
+        cursor += ticks * TYPE_TICK_MS + AFTER_TYPED_LINE_MS
       })
 
-      timeouts.push(setTimeout(() => { if (!cancelled) handleSkip() }, cursor + 400))
+      timeouts.push(setTimeout(() => { if (!cancelled) handleSkip() }, cursor + END_HOLD_MS))
     }
 
     run()
@@ -293,7 +295,7 @@ export function TerminalIntro({ onComplete }: TerminalIntroProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[10vh] sm:pt-[14vh]"
       style={{
         background: "#000",
         opacity: exiting ? 0 : 1,

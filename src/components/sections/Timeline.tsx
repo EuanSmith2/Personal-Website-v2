@@ -119,7 +119,7 @@ export function Timeline() {
 
           {/* "Beginnings" label */}
           <div
-            className="absolute text-xs font-mono text-zinc-600 uppercase tracking-widest"
+            className="absolute text-xs font-mono text-zinc-400 uppercase tracking-widest"
             style={{ left: "22%", top: -20, transform: "translateX(-50%)" }}
           >
             ↓ Beginnings

@@ -338,7 +338,7 @@ export function TerminalIntro({ onComplete }: TerminalIntroProps) {
         </div>
 
         {/* Boot output */}
-        <div className="p-5 space-y-0.5 min-h-[300px]">
+        <div className="p-5 space-y-0.5 min-h-[500px] sm:min-h-[560px]">
           {bootLines.map((line, i) => {
             const rendered = renderedLines[i]
             if (rendered === undefined) return null

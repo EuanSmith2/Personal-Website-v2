@@ -25,6 +25,7 @@ export const portfolioConfig = {
     wikidata: "https://www.wikidata.org/wiki/Q141223826",
     edmoAuthor: "https://edmohub.ie/index.php/author/euan-smith/",
     gravatar: "https://gravatar.com/euansmith2",
+    connectively: "https://www.connectively.us/p/euan-smith",
     emailEncoded: "YnVzaW5lc3MuZXVhbkBob3RtYWlsLmNvbQ==", // btoa("business.euan@hotmail.com")
     cv: "/cv",
   },

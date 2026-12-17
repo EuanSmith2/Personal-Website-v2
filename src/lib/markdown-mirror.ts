@@ -421,6 +421,7 @@ Topics: counter-disinformation, foreign information manipulation and interferenc
 - [Wikidata](${personal.wikidata})
 - [EDMO Ireland author page](${personal.edmoAuthor})
 - [Gravatar](${personal.gravatar})
+- [Connectively](${personal.connectively})
 - [TryHackMe](${personal.tryhackme})
 - [Credly (certifications)](${personal.credly})
 

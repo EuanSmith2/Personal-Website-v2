@@ -73,6 +73,7 @@ function personSchema() {
       personal.wikidata,
       personal.edmoAuthor,
       personal.gravatar,
+      personal.connectively,
     ],
   }
 }
